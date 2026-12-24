@@ -1,0 +1,36 @@
+{
+  "name": "@pathloom/core",
+  "version": "0.1.0",
+  "description": "Core scanning, Tree-sitter parsing, SQLite indexing, dependency graph, search, and optional AI engine for Pathloom",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.42.1",
+    "@pathloom/shared": "workspace:*",
+    "ignore": "^7.0.17",
+    "tree-sitter-wasms": "^0.1.13",
+    "typescript": "~5.9.3",
+    "web-tree-sitter": "^0.24.7"
+  }
+}
