@@ -1,0 +1,35 @@
+export {
+  loadTsConfigPaths,
+  resolveModuleSpecifier,
+  type TsConfigPaths,
+} from './module-resolver.js';
+export { parseRepository, parseSourceText, type ParseSourceFileInput } from './parser.js';
+export { detectLanguageFromPath } from './tree-sitter-runtime.js';
+export type {
+  CallKind,
+  DetectionMode,
+  DiagnosticSeverity,
+  ExportKind,
+  ExportSpecifier,
+  ExtractedCall,
+  ExtractedExport,
+  ExtractedImport,
+  ExtractedRelationship,
+  ExtractedSymbol,
+  ImportKind,
+  ImportSpecifier,
+  ModuleResolution,
+  ModuleResolutionMethod,
+  ModuleResolutionStatus,
+  ParseDiagnostic,
+  ParsedFileResult,
+  ParseOptions,
+  ParseProgress,
+  ParseRepositoryResult,
+  ParseSummary,
+  RelationshipKind,
+  SourceLocation,
+  SourcePosition,
+  SupportedLanguage,
+  SymbolKind,
+} from './types.js';
