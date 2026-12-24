@@ -64,6 +64,18 @@ afterEach(async () => {
   }
 });
 
+function stripNodeSqliteWarning(stderr: string): string {
+  return stderr
+    .replace(
+      /^\(node:\d+\) ExperimentalWarning: SQLite is an experimental feature and might change at any time\r?\n/gm,
+      '',
+    )
+    .replace(
+      /^\(Use `node --trace-warnings \.\.\.` to show where the warning was created\)\r?\n/gm,
+      '',
+    );
+}
+
 describe('Pathloom parse CLI command', () => {
   it('registers the parse command with expected options', () => {
     const program = createCli();
@@ -83,7 +95,7 @@ describe('Pathloom parse CLI command', () => {
     expect(result.stdout).toContain('Parsed files: 2');
     expect(result.stdout).toContain('Symbols: 2');
     expect(result.stdout).toContain('Resolved/unresolved imports: 1/0');
-    expect(result.stderr).toBe('');
+    expect(stripNodeSqliteWarning(result.stderr)).toBe('');
   });
 
   it('outputs valid machine-readable JSON when --json is passed', async () => {
@@ -91,7 +103,7 @@ describe('Pathloom parse CLI command', () => {
     const result = runCliSubprocess(['parse', repo, '--json']);
 
     expect(result.status).toBe(0);
-    expect(result.stderr).toBe('');
+    expect(stripNodeSqliteWarning(result.stderr)).toBe('');
 
     const parsed = JSON.parse(result.stdout) as {
       summary: { filesParsed: number; totalSymbols: number; resolvedImportsCount: number };

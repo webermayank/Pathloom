@@ -65,6 +65,18 @@ afterEach(async () => {
   }
 });
 
+function stripNodeSqliteWarning(stderr: string): string {
+  return stderr
+    .replace(
+      /^\(node:\d+\) ExperimentalWarning: SQLite is an experimental feature and might change at any time\r?\n/gm,
+      '',
+    )
+    .replace(
+      /^\(Use `node --trace-warnings \.\.\.` to show where the warning was created\)\r?\n/gm,
+      '',
+    );
+}
+
 describe('Pathloom search CLI command', () => {
   it('registers the search command and expected options', () => {
     const program = createCli();
@@ -85,14 +97,14 @@ describe('Pathloom search CLI command', () => {
     expect(textRes.status).toBe(0);
     expect(textRes.stdout).toContain('createUser — function');
     expect(textRes.stdout).toContain('src/auth.ts:');
-    expect(textRes.stderr).toBe('');
+    expect(stripNodeSqliteWarning(textRes.stderr)).toBe('');
 
     const jsonRes = runCliSubprocess(['search', 'UserService', '--type', 'class', '--json'], {
       cwd: cliDir,
       initCwd: repo,
     });
     expect(jsonRes.status).toBe(0);
-    expect(jsonRes.stderr).toBe('');
+    expect(stripNodeSqliteWarning(jsonRes.stderr)).toBe('');
 
     const parsed = JSON.parse(jsonRes.stdout) as {
       repositoryRoot: string;
