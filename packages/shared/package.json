@@ -4,6 +4,15 @@
   "description": "Shared types, constants, errors, and logger utilities for Pathloom",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://github.com/webermayank/Pathloom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webermayank/Pathloom.git",
+    "directory": "packages/shared"
+  },
+  "bugs": {
+    "url": "https://github.com/webermayank/Pathloom/issues"
+  },
   "engines": {
     "node": ">=22.13.0"
   },
