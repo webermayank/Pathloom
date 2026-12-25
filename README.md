@@ -122,7 +122,7 @@ pathloom ai remove           # Remove saved config and OS credential
 
 ---
 
-## Environment Variables
+<!-- ## Environment Variables
 
 | Variable                   | Purpose                                                             |
 | -------------------------- | ------------------------------------------------------------------- |
@@ -160,7 +160,7 @@ pathloom/
 │   ├── core/         # @pathloom/core — Scanner, parser, SQLite, graph, search, AI
 │   └── shared/       # @pathloom/shared — Shared types, errors, constants, logger
 └── docs/             # Architecture notes
-```
+``` -->
 
 ---
 
