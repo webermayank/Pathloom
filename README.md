@@ -6,6 +6,8 @@ Pathloom indexes your codebase locally into SQLite, parses symbols and relations
 
 Optional integrations add local semantic search (Ollama + LanceDB) and graph-aware **Explain with AI** inside the dashboard using local Ollama or your own API key (OpenAI, Google Gemini, or any OpenAI-compatible endpoint).
 
+For more detailed documentation visit - [Pathloom](https://pathloom-two.vercel.app/).
+
 ---
 
 ## Requirements
