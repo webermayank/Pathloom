@@ -47,7 +47,7 @@ pathloom index .
 pathloom dashboard .
 ```
 
-All core index data stays inside `<repo>/.pathloom/` (add `.pathloom/` to your repository's `.gitignore`).
+All core index data stays inside `<repo>/.pathloom/` (add `.pathloom/` to your repository's `.gitignore`)
 
 ---
 
@@ -156,7 +156,7 @@ pnpm format:check
 pathloom/
 ├── apps/
 │   ├── cli/          # @pathloom/cli — CLI & local Fastify server
-│   ├── dashboard/    # @pathloom/dashboard — React + React Flow graph explorer
+│   ├── dashboard/    # @pathloom/dashboard — React+React Flow graph explorer
 │   └── web/          # @pathloom/web — Public documentation & site
 ├── packages/
 │   ├── core/         # @pathloom/core — Scanner, parser, SQLite, graph, search, AI
