@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { useRef, type JSX } from 'react';
+import { HeroGraphEmblem } from '../components/HeroGraphEmblem.js';
 import { IllustrativeGraph } from '../components/IllustrativeGraph.js';
 import { PathloomThread, ThreadConnector } from '../components/PathloomThread.js';
 import { Link } from '../router.js';
@@ -105,36 +106,50 @@ export function HomePage(): JSX.Element {
   );
 
   return (
-    <div ref={pageRef} className="relative overflow-hidden bg-[#000000]">
+    <div ref={pageRef} className="relative overflow-hidden bg-[var(--pl-canvas)]">
       <PathloomThread />
 
-      {/* 1. Hero */}
-      <section className="relative z-10 min-h-[560px]">
-        <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-24 sm:px-6 sm:pb-36 sm:pt-32">
-          <div className="max-w-3xl">
-            <h1 className="pl-hero-enter text-4xl font-semibold tracking-[-0.03em] text-[#EDEDEF] sm:text-6xl lg:text-[64px] lg:leading-[1.06]">
-              Know what connects before you change it.
+      {/* 1. Hero — two-line display headline + floating transparent SVG logo graph */}
+      <section className="relative z-10 flex min-h-[calc(100vh-88px)] items-center">
+        <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.95fr)] lg:gap-10 lg:py-20">
+          <div>
+            <h1 className="pl-hero-enter text-[clamp(2.85rem,6.1vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--pl-text)]">
+              <span className="lg:whitespace-nowrap">See how code</span>
+              <br />
+              <span className="text-[var(--pl-amber)]">connects.</span>
             </h1>
-            <p className="pl-hero-enter mt-6 max-w-[60ch] text-[18px] leading-relaxed text-[#9299A3] sm:text-[20px]">
-              Pathloom maps files, functions, and dependencies into an interactive code graph that
-              runs locally. Explore the structure without AI, then add Ollama or your own provider
-              when you want deeper context.
+
+            <p className="pl-hero-enter mt-6 max-w-[44ch] text-[17px] leading-relaxed text-[var(--pl-text-muted)] sm:text-[19px]">
+              Local-first code intelligence for TypeScript &amp; JavaScript.
             </p>
-            <div className="pl-hero-enter mt-9 flex flex-wrap items-center gap-4">
+
+            <div className="pl-hero-enter mt-9 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/docs/getting-started"
-                className="pl-glass-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[15px] font-medium text-[#F4F7F6] transition-all duration-150 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--pl-accent)] px-5 py-3 text-[15px] font-semibold text-[#07131A] transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
               >
                 Get started
-                <ArrowRight className="h-4 w-4 text-[#A8EBDD]" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/#graph-explorer"
-                className="inline-flex items-center rounded-xl border border-[#2C3036] bg-[#0A0B0D]/90 px-5 py-3 text-[15px] font-medium text-[#EDEDEF] transition-colors duration-150 hover:border-[#5FB3A1]/60 hover:text-[#FFFFFF]"
+                className="inline-flex items-center rounded-xl border border-[var(--pl-accent)]/45 bg-transparent px-5 py-3 text-[15px] font-medium text-[var(--pl-text)] transition-colors duration-150 hover:border-[var(--pl-accent)] hover:bg-[var(--pl-surface)]"
               >
-                Explore the graph
+                Explore graph
               </Link>
+              <a
+                href="https://www.npmjs.com/package/@pathloom/cli"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-2 font-mono text-[13px] text-[var(--pl-text-muted)] underline-offset-4 transition-colors duration-150 hover:text-[var(--pl-text)] hover:underline"
+              >
+                @pathloom/cli
+              </a>
             </div>
+          </div>
+
+          <div className="pl-hero-enter w-full">
+            <HeroGraphEmblem />
           </div>
         </div>
       </section>
@@ -299,8 +314,8 @@ export function HomePage(): JSX.Element {
                   <span className="text-[#8DB38B]">(available today)</span>
                 </li>
                 <li>
-                  Graph-aware code explanations using Ollama or your own API key{' '}
-                  <span className="text-[#C9A66B]">(planned)</span>
+                  Graph-aware code explanations using Ollama, Gemini, OpenAI, or OpenAI-compatible{' '}
+                  <span className="text-[#8DB38B]">(available today)</span>
                 </li>
                 <li>
                   Hybrid FTS5 + vector search and repository Q&amp;A{' '}
