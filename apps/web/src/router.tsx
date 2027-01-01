@@ -8,6 +8,7 @@ import {
   type AnchorHTMLAttributes,
   type JSX,
   type ReactNode,
+  type Ref,
 } from 'react';
 
 export interface ParsedRoute {
@@ -97,15 +98,18 @@ export function Link({
   to,
   onClick,
   children,
+  ref,
   ...rest
 }: {
   readonly to: string;
   readonly children: ReactNode;
+  readonly ref?: Ref<HTMLAnchorElement>;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>): JSX.Element {
   const { navigate } = useRouter();
 
   return (
     <a
+      ref={ref}
       href={to}
       onClick={(event) => {
         onClick?.(event);
