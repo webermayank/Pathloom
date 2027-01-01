@@ -31,7 +31,8 @@ describe('Pathloom public website routes & docs', () => {
     expect(findDocPage('ai-setup')?.slug).toBe('ai-and-privacy');
 
     const installDoc = findDocPage('installation');
-    expect(installDoc?.sections[0]?.warning).toContain('not published to npm');
+    expect(installDoc?.status).toBe('Implemented');
+    expect(installDoc?.sections[0]?.code).toContain('npm install -g @pathloom/cli');
 
     const cliDoc = findDocPage('cli');
     expect(cliDoc).toBeDefined();

@@ -55,7 +55,7 @@ export function PricingPage(): JSX.Element {
         {/* Bring your own AI provider */}
         <section className="flex flex-col rounded-xl border border-[#3A3F47] bg-[#25282D] p-7">
           <div className="text-[12px] font-semibold uppercase tracking-wider text-[#7C9CBF]">
-            Ollama available · BYO LLM planned
+            Available · Bring your own provider
           </div>
           <h2 className="mt-2 text-xl font-semibold text-[#E6E8EB]">Bring Your Own AI</h2>
           <div className="mt-4 text-3xl font-semibold text-[#E6E8EB]">Provider cost</div>
@@ -68,7 +68,7 @@ export function PricingPage(): JSX.Element {
             {[
               'Local Ollama embeddings & LanceDB semantic search (available)',
               'Configurable model & base URL via environment variables',
-              'Graph-aware LLM explanations using your key (planned)',
+              'Graph-aware AI explanations (Ollama, Gemini, OpenAI, or OpenAI-compatible)',
               'No Pathloom markup or account required',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">

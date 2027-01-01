@@ -1,4 +1,3 @@
-
 # Pathloom (`@pathloom/cli`)
 
 **See how your TypeScript and JavaScript codebase connects—locally, before you change it.**
@@ -28,7 +27,6 @@ Pathloom indexes your repository with Tree-sitter and SQLite, builds a directed 
 - **Supported source files:** `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`
 - **Optional:** [Ollama](https://ollama.com/) for local embeddings (`nomic-embed-text`) or local chat explanations (`llama3.2`)
 
-
 ---
 
 ## Quick Start
@@ -41,10 +39,8 @@ pathloom index .
 pathloom dashboard .
 ```
 
-
 The Graph Explorer opens at `http://127.0.0.1:4317` (bound strictly to loopback).
 Add `.pathloom/` to your repository's `.gitignore` to keep the local SQLite index out of version control.
-
 
 ### Local Project Install or `npx`
 
@@ -60,10 +56,9 @@ npx @pathloom/cli --version
 
 ---
 
-
 ## Exploring a Function
 
-| After running `pathloom index .` and `pathloom dashboard .`:   |
+| After running `pathloom index .` and `pathloom dashboard .`: |
 
 1. Press **`/`** in the Graph Explorer to jump to a file or function (for example, `createDashboardServer`).
 2. Click the node to open the **Details** panel with its source preview, exported status, and source location (`Open in VS Code`).

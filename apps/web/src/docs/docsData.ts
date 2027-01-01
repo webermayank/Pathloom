@@ -50,8 +50,9 @@ export const DOC_PAGES: readonly DocPageData[] = [
           'Incremental SQLite indexing (<repo>/.pathloom/index.sqlite) keyed by SHA-256 hashes',
           'Directed dependency graph engine (BFS/DFS, direct & transitive deps/dependents, cycle detection, shortest path)',
           'Offline SQLite FTS5 keyword search with type, path, and filename filters',
-          'Local interactive graph explorer dashboard bound to 127.0.0.1 with optional Explain with AI',
+          'Local interactive graph explorer dashboard bound to 127.0.0.1 with optional Explain with AI (Ollama, Gemini, OpenAI, OpenAI-compatible)',
           'Optional local Ollama embedding generation and LanceDB semantic search',
+          'Published on npm as @pathloom/cli (bundles dashboard assets and exposes the pathloom binary)',
         ],
       },
       {
@@ -59,7 +60,6 @@ export const DOC_PAGES: readonly DocPageData[] = [
         badge: 'Planned',
         body: [],
         bullets: [
-          'Public npm package release (currently private inside the monorepo)',
           'Hybrid search combining FTS5 and vector similarity via Reciprocal Rank Fusion',
           'Repository Q&A, change-impact analysis, and hosted accounts/billing',
         ],
@@ -70,39 +70,42 @@ export const DOC_PAGES: readonly DocPageData[] = [
     slug: 'installation',
     title: 'Installation',
     group: 'Start',
-    summary:
-      'Verified package status, Node.js runtime requirements, and how to test Pathloom on another repository today.',
-    status: 'Partially planned',
+    summary: 'Prerequisites and how to install @pathloom/cli globally, locally, or run it via npx.',
+    status: 'Implemented',
     sections: [
       {
-        heading: 'Public npm status: not published yet',
-        warning:
-          '@pathloom/cli (v0.1.0) is currently marked "private": true inside the monorepo and is not published to npm. Do not run npm install -g pathloom or npx pathloom yet—those commands are not available.',
-        body: ['Verified blockers before external npm/npx installation can be supported:'],
-        bullets: [
-          '@pathloom/cli, @pathloom/core, @pathloom/shared, and @pathloom/dashboard all have "private": true',
-          '@pathloom/cli depends on "@pathloom/core": "workspace:*" and "@pathloom/shared": "workspace:*" (must be published or bundled)',
-          'apps/dashboard/dist static assets are not yet packaged inside @pathloom/cli',
-          'Root package.json engines.node lists >=20.0.0, while node:sqlite (DatabaseSync) requires Node.js >=22.5 (unflagged in 22.13+)',
+        heading: 'Install from npm',
+        badge: 'Implemented',
+        body: [
+          'Pathloom is published publicly on npm as @pathloom/cli. Installing it globally gives you the pathloom command in any TypeScript or JavaScript repository:',
         ],
+        code: `# Global install (recommended)
+npm install -g @pathloom/cli
+pathloom --version
+
+# Project-local dev dependency
+npm install --save-dev @pathloom/cli
+npx pathloom index .
+
+# One-off run via npx
+npx @pathloom/cli --version`,
+        note: 'Expected version output: Pathloom v0.1.x. End users do not need pnpm—@pathloom/cli bundles the Graph Explorer dashboard assets and installs its runtime dependencies automatically.',
       },
       {
         heading: 'Prerequisites',
-        body: [
-          'Check your Node.js version before running Pathloom. End users do not need pnpm once a standalone package is published; pnpm is only required today when building from the source checkout.',
-        ],
+        body: ['Check your Node.js version before installing Pathloom:'],
         table: {
           headers: ['Platform', 'Check Node.js', 'Requirement'],
           rows: [
             [
               'Windows (PowerShell)',
               'node --version',
-              'Node.js 22.13+ recommended (for unflagged node:sqlite)',
+              'Node.js >=22.13.0 (required for unflagged node:sqlite)',
             ],
             [
               'macOS / Linux',
               'node --version',
-              'Node.js 22.13+ recommended (for unflagged node:sqlite)',
+              'Node.js >=22.13.0 (required for unflagged node:sqlite)',
             ],
             [
               'Optional (Semantic Search)',
@@ -113,29 +116,21 @@ export const DOC_PAGES: readonly DocPageData[] = [
         },
       },
       {
-        heading: 'Executable & bin mapping (verified in source)',
-        body: [
-          'In apps/cli/package.json, both executable names point to the built CLI entry point:',
-        ],
+        heading: 'Executable & bin mapping',
+        body: ['The published @pathloom/cli package registers both executable names:'],
         table: {
           headers: ['Executable', 'Target', 'Status'],
           rows: [
-            ['pathloom', './dist/index.js', 'Defined in apps/cli/package.json (private)'],
-            ['Pathloom', './dist/index.js', 'Defined in apps/cli/package.json (private)'],
+            ['pathloom', './dist/index.js', 'Published in @pathloom/cli'],
+            ['Pathloom', './dist/index.js', 'Published in @pathloom/cli'],
           ],
         },
       },
       {
-        heading: 'Testing on your own repository today (source checkout)',
+        heading: 'Running from a source checkout (contributors)',
         body: [
-          'Until @pathloom/cli is published, see the Contributing guide to build the repository once and invoke the built CLI from inside your target repository:',
+          'If you are contributing to Pathloom itself rather than using the published package, see the Contributing guide to build from source.',
         ],
-        code: `# Windows (PowerShell) — run inside YOUR repository
-node "C:\\path\\to\\pathLoom\\apps\\cli\\dist\\index.js" --version
-
-# macOS / Linux — run inside YOUR repository
-node "/path/to/pathLoom/apps/cli/dist/index.js" --version`,
-        note: 'Expected result: Pathloom v0.1.0. Always wrap paths containing spaces in double quotes.',
       },
     ],
   },
@@ -451,7 +446,7 @@ pathloom semantic-search "database connection pooling" --limit 5`,
     group: 'Using Pathloom',
     summary:
       'Exactly what runs locally, what optional AI providers exist today, and what data leaves your machine.',
-    status: 'Partially planned',
+    status: 'Implemented',
     sections: [
       {
         heading: 'Data flow by mode',
@@ -545,9 +540,9 @@ PATHLOOM_OLLAMA_BASE_URL=http://127.0.0.1:11434`,
           rows: [
             [
               'pathloom is not recognized',
-              'Package not yet published to npm or dist/index.js not in PATH',
-              'node --version and locate apps/cli/dist/index.js',
-              'Invoke node "<path>\\apps\\cli\\dist\\index.js" until npm publishing is live',
+              'Global @pathloom/cli is not installed or npm global bin is missing from PATH',
+              'Run npm list -g @pathloom/cli and check npm prefix -g',
+              'Install with npm install -g @pathloom/cli (or use npx @pathloom/cli)',
             ],
             [
               'node:sqlite error / unknown module',
@@ -637,7 +632,6 @@ PATHLOOM_OLLAMA_BASE_URL=http://127.0.0.1:11434`,
           'File renames are treated as deletion plus addition during incremental indexing.',
           'Global ~/.gitignore_global and .git/info/exclude files outside the repository tree are not read.',
           'Semantic retrieval quality depends on the local Ollama embedding model and hardware.',
-          'Public npm installation and dashboard asset bundling inside @pathloom/cli are not complete yet.',
         ],
       },
       {
